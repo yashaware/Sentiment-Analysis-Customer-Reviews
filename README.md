@@ -1,95 +1,88 @@
-Sentiment Analysis of Customer Reviews
+# 💬 Sentiment Analysis of Customer Reviews using Machine Learning
 
-📌 Project Overview
+## 📌 Project Overview
+Sentiment Analysis is a Natural Language Processing (NLP) technique used to determine whether textual data expresses **positive or negative sentiment**.
 
-This project performs sentiment analysis on customer reviews using Natural Language Processing (NLP) techniques. It classifies the sentiment as positive or negative based on the review text using TF-IDF vectorization and a Logistic Regression model.
+This project focuses on analyzing **customer reviews / tweets** and classifying them into **Positive** or **Negative** sentiment using **machine learning and NLP techniques**.  
+The project demonstrates an end-to-end workflow including text preprocessing, feature extraction, model training, evaluation, and real-time sentiment prediction.
 
-🔧 Technologies Used
+---
 
-Python 3.9+
-Jupyter Notebook (VS Code)
-scikit-learn
-pandas, numpy
-matplotlib, seaborn
-nltk (Natural Language Toolkit)
-vaderSentiment (optional)
+## 🎯 Project Objectives
+- Perform text preprocessing on raw customer reviews
+- Convert textual data into numerical features using TF-IDF
+- Build a sentiment classification model
+- Evaluate model performance using standard metrics
+- Predict sentiment for new, unseen text inputs
 
-📁 Dataset
+---
 
-Dataset: Twitter Sentiment Analysis
-Columns used: tweet, label (renamed to text, sentiment)
-Sentiment Labels: 0 = Negative, 1 = Positive
+## 📂 Dataset Information
+- **Dataset Source**: Twitter Sentiment Analysis (public GitHub dataset)
+- **Total Records**: ~31,962
+- **Target Variable**: `sentiment`
+  - `0` → Negative
+  - `1` → Positive
 
-🔄 Workflow
+### 🔢 Dataset Columns
+| Column | Description |
+|------|------------|
+| text | Customer review / tweet text |
+| sentiment | Sentiment label (0 = Negative, 1 = Positive) |
 
-Text Preprocessing
-Remove punctuation and non-alphabet characters
-Convert to lowercase
-Tokenize
-Remove stopwords
-Stemming
-Vectorization
-TF-IDF (Term Frequency-Inverse Document Frequency)
+---
 
-Model Building
+## 🔧 Text Preprocessing
+The following NLP preprocessing steps were applied:
+- Removal of special characters and numbers
+- Conversion to lowercase
+- Tokenization
+- Stopword removal using NLTK
+- Stemming using **PorterStemmer**
+- Creation of a clean text corpus
 
-Train/Test Split
+---
 
-Logistic Regression model
+## 🧠 Feature Engineering
+- Applied **TF-IDF Vectorization**
+- Limited features to **top 5000 words**
+- Converted text data into numerical vectors suitable for ML models
 
-Evaluation
+---
 
-Accuracy
+## 🤖 Machine Learning Model
+### 🔹 Logistic Regression
+- Chosen for its efficiency and strong baseline performance in text classification
+- Trained on TF-IDF transformed features
+- Used for both batch prediction and single-sentence prediction
 
-Confusion Matrix
+---
 
-Classification Report
+## 📊 Model Evaluation
+The model was evaluated using:
+- Accuracy
+- Confusion Matrix
+- Classification Report (Precision, Recall, F1-Score)
 
-Prediction Function
+### ✅ Performance Results
+- **Accuracy**: ~95%
+- Strong performance on negative sentiment
+- Moderate recall for positive sentiment due to class imbalance
 
-Predicts custom input sentiment
+---
 
-📊 Results
+## 📈 Evaluation Metrics Summary
+| Metric | Value |
+|------|------|
+| Accuracy | ~95% |
+| Precision (Positive) | ~0.91 |
+| Recall (Positive) | ~0.34 |
+| F1-Score (Positive) | ~0.50 |
 
-Model Accuracy: ~85%
+---
 
-Classifier: Logistic Regression
+## 🔮 Sentiment Prediction Function
+The project includes a custom function to predict sentiment for new text input:
 
-Feature Extraction: TF-IDF
-
-▶️ How to Run
-
-Clone the repo or download the .ipynb file.
-
-Open with Jupyter Notebook in VS Code.
-
-Install dependencies:
-
-%pip install pandas numpy matplotlib seaborn scikit-learn nltk vaderSentiment
-
-Run all cells sequentially.
-
-🚀 Future Scope
-
-Integrate with Flask or Streamlit for live web app
-
-Deploy on Render or Streamlit Cloud
-
-Use BERT or LSTM for better accuracy
-
-Add neutral sentiment class
-
-🙌 Acknowledgements
-
-Dataset by dD2405 on GitHub
-
-scikit-learn & NLTK documentation
-
-🔗 Connect
-
-Made with ❤️ by Yash Aware
-
-🏷️ Tags
-
-#NLP #SentimentAnalysis #DataScience #MachineLearning #Python #JupyterNotebook
-
+```python
+predict_sentiment("This product is amazing and works great!")
