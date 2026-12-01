@@ -1,88 +1,56 @@
-# 💬 Sentiment Analysis of Customer Reviews using Machine Learning
-
-## 📌 Project Overview
-Sentiment Analysis is a Natural Language Processing (NLP) technique used to determine whether textual data expresses **positive or negative sentiment**.
-
-This project focuses on analyzing **customer reviews / tweets** and classifying them into **Positive** or **Negative** sentiment using **machine learning and NLP techniques**.  
-The project demonstrates an end-to-end workflow including text preprocessing, feature extraction, model training, evaluation, and real-time sentiment prediction.
-
+<div align="center">
+# 💬 Sentiment Analysis of Customer Reviews
+### NLP · TF-IDF · Logistic Regression · Text Classification
+Classify customer text as positive or negative using a reproducible NLP pipeline.
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white) ![NLP](https://img.shields.io/badge/NLP-Text%20Classification-6D5DFC?style=for-the-badge) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)
+</div>
 ---
-
-## 🎯 Project Objectives
-- Perform text preprocessing on raw customer reviews
-- Convert textual data into numerical features using TF-IDF
-- Build a sentiment classification model
-- Evaluate model performance using standard metrics
-- Predict sentiment for new, unseen text inputs
-
----
-
-## 📂 Dataset Information
-- **Dataset Source**: Twitter Sentiment Analysis (public GitHub dataset)
-- **Total Records**: ~31,962
-- **Target Variable**: `sentiment`
-  - `0` → Negative
-  - `1` → Positive
-
-### 🔢 Dataset Columns
-| Column | Description |
-|------|------------|
-| text | Customer review / tweet text |
-| sentiment | Sentiment label (0 = Negative, 1 = Positive) |
-
----
-
-## 🔧 Text Preprocessing
-The following NLP preprocessing steps were applied:
-- Removal of special characters and numbers
-- Conversion to lowercase
-- Tokenization
-- Stopword removal using NLTK
-- Stemming using **PorterStemmer**
-- Creation of a clean text corpus
-
----
-
-## 🧠 Feature Engineering
-- Applied **TF-IDF Vectorization**
-- Limited features to **top 5000 words**
-- Converted text data into numerical vectors suitable for ML models
-
----
-
-## 🤖 Machine Learning Model
-### 🔹 Logistic Regression
-- Chosen for its efficiency and strong baseline performance in text classification
-- Trained on TF-IDF transformed features
-- Used for both batch prediction and single-sentence prediction
-
----
-
-## 📊 Model Evaluation
-The model was evaluated using:
-- Accuracy
-- Confusion Matrix
-- Classification Report (Precision, Recall, F1-Score)
-
-### ✅ Performance Results
-- **Accuracy**: ~95%
-- Strong performance on negative sentiment
-- Moderate recall for positive sentiment due to class imbalance
-
----
-
-## 📈 Evaluation Metrics Summary
-| Metric | Value |
-|------|------|
+## Overview
+This project demonstrates an end-to-end NLP workflow for classifying customer reviews/tweets into positive and negative sentiment.
+## 🎯 Objectives
+- Clean and preprocess raw text
+- Transform text into numerical features
+- Build a sentiment classifier
+- Evaluate classification performance
+- Predict sentiment for unseen text
+## 🔄 NLP Pipeline
+**Raw Text → Cleaning → Tokenization → Stopword Removal → Stemming → TF-IDF → Logistic Regression → Evaluation → Prediction**
+## 📊 Dataset
+The project uses the public Twitter Sentiment Analysis dataset referenced by the original project. It contains approximately 31,962 records.
+| Column | Meaning |
+|---|---|
+| `text` | Review/tweet text |
+| `sentiment` | `0` = Negative, `1` = Positive |
+## 🧹 Text Preprocessing
+Lowercasing, special-character/number removal, tokenization, NLTK stopword removal and Porter stemming are applied.
+## 🔢 Feature Engineering
+TF-IDF Vectorization is used with a maximum of 5,000 features.
+## 🤖 Model
+**Logistic Regression** is used for text classification and single-text prediction.
+## 📈 Results
+The original project reports approximately **95% accuracy**.
+| Metric | Reported value |
+|---|---:|
 | Accuracy | ~95% |
-| Precision (Positive) | ~0.91 |
-| Recall (Positive) | ~0.34 |
-| F1-Score (Positive) | ~0.50 |
-
+| Positive precision | ~0.91 |
+| Positive recall | ~0.34 |
+| Positive F1 | ~0.50 |
+> Results depend on the dataset split and preprocessing configuration used in the notebook.
+## 📁 Repository
+| File | Purpose |
+|---|---|
+| `Sentiment_Analysis_Customer_Reviews.ipynb` | Main NLP workflow |
+| `Sentiment_Analysis_Customer_Reviews.pdf` | Project report |
+| `README.md` | Documentation |
+## ▶️ Run Locally
+1. Clone the repository.
+2. Install: `pip install pandas numpy matplotlib seaborn scikit-learn nltk jupyter`
+3. Open `Sentiment_Analysis_Customer_Reviews.ipynb`.
+4. Run the cells sequentially.
+## 🛠️ Tech Stack
+**Python · Pandas · NumPy · Scikit-learn · NLTK · Matplotlib · Seaborn · Jupyter**
+## 👤 Author
+**Yash Bhupesh Aware** · AI / ML · Data Analytics · Python
+[GitHub](https://github.com/yashaware) · [LinkedIn](https://linkedin.com/in/yash-aware-a5980330b)
 ---
-
-## 🔮 Sentiment Prediction Function
-The project includes a custom function to predict sentiment for new text input:
-
-```python
-predict_sentiment("This product is amazing and works great!")
+*Educational NLP project focused on practical text classification.*
